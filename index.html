@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>织候 · Aerloom</title>
+    <script type="module" crossorigin src="./assets/index-iFoQhLel.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BSGWw1LO.css">
+  </head>
+  <body>
+    <canvas></canvas>
+    <div id="veil"></div>
+    <header>
+      <b
+        ><svg
+          viewBox="0 0 36 36"
+          width="35"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.3"
+          stroke-linecap="round"
+        >
+          <path
+            d="M4 17a14 14 0 0 1 28 0M9 17a9 9 0 0 1 18 0M14 17a4 4 0 0 1 8 0M3 22q6 -3 15 0t15 0M6 28q5 -3 12 0t12 0"
+          /></svg
+        >织候</b
+      >
+      <label class="city"
+        ><svg
+          viewBox="0 0 24 24"
+          width="17"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <path d="M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13Z" />
+          <circle cx="12" cy="9" r="3" /></svg
+        ><select id="city" aria-label="选择城市"></select
+        >⌄</label
+      >
+      <button id="manage" aria-label="常用城市">☆</button
+      ><button id="mode">演示模式 ▾</button
+      ><button id="motion" aria-label="减弱动效" title="减弱动效">Ⅱ</button>
+    </header>
+    <section hidden>
+      <strong>场景控制</strong><button id="live">切换至实况</button
+      ><label
+        >物候<select id="month">
+          <option value="">跟随当地月份</option>
+        </select></label
+      ><label>天气<select id="preset"></select></label
+      ><label>风向<select id="direction"></select></label
+      ><label
+        >风力<input
+          id="power"
+          type="range"
+          min="0"
+          max="12" /><output></output></label
+      ><small id="notice"></small>
+    </section>
+    <main>
+      <div id="date"></div>
+      <div class="hero">
+        <span id="temp"></span><span id="condition"></span>
+      </div>
+      <div id="details"></div>
+      <small id="place"></small>
+      <small id="sync" role="status"></small><small id="storage"></small
+      ><small id="fallback"></small>
+    </main>
+    <footer>
+      <div class="bar">
+        <strong>逐时预报</strong><span id="tag"></span
+        ><button id="daily" hidden>逐日 ›</button
+        ><button id="play">▶　晴转雨</button><button id="now">回到现在</button>
+      </div>
+      <button id="summary" aria-label="查看逐时趋势">
+        <span id="range"></span><span>趋势 ›</span>
+      </button>
+      <svg
+        id="curve"
+        viewBox="0 0 1000 48"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      ></svg>
+      <input
+        type="range"
+        min="0"
+        max="24"
+        value="0"
+        id="timeline"
+        aria-label="逐时预报时间轴"
+      />
+      <div id="hours"></div>
+    </footer>
+    <dialog id="favorites">
+      <form method="dialog">
+        <strong>常用城市</strong><button>关闭</button>
+      </form>
+      <button id="star"></button>
+      <div id="saved"></div>
+      <small id="saveNote"></small>
+    </dialog>
+    <dialog id="trends">
+      <form method="dialog">
+        <strong id="title"></strong><button>关闭</button>
+      </form>
+      <p id="coverage"></p>
+      <small
+        >按连续逐时记录分组 · ↑ 增强 ↓ 减弱<br />仅比较相邻且不重叠的风级，点选时段查看起点</small
+      >
+      <div id="periods"></div>
+    </dialog>
+    <dialog id="calendar">
+      <form method="dialog">
+        <strong id="calendarTitle"></strong><button>关闭</button>
+      </form>
+      <small id="calendarSource"></small>
+      <div id="dates"></div>
+    </dialog>
+  </body>
+</html>
